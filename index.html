@@ -1,253 +1,504 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Bonne Année 2026</title>
-    <style>
-        :root {
-            /* Palette extraite pour maintenabilité */
-            --bg-start: #001F3F;
-            --bg-end: #000000;
-            --gold: #FFD700;
-            --gold-light: #FFFACD;
-            --orange: #FF8C00;
-            --blue: #00BFFF;
-            --white: #FFFFFF;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meilleurs Vœux 2027</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            background: radial-gradient(circle at bottom, var(--bg-start) 0%, var(--bg-end) 100%);
-            margin: 0;
-            overflow: hidden;
-            height: 100vh;
-            width: 100vw;
-            font-family: 'Times New Roman', serif;
-            user-select: none;
-            -webkit-user-select: none;
-        }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #18274d 0%, #0d152c 55%, #050814 100%);
+      font-family: 'Georgia', 'Times New Roman', serif;
+      user-select: none;
+    }
 
-        canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            z-index: 0;
-        }
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
 
-        .container {
-            position: relative;
-            z-index: 10;
-            height: 100vh;
-            width: 100vw;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
-            pointer-events: none;
-        }
+    .centerpiece {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 2;
+      perspective: 900px;
+    }
 
-        .arc-wrapper {
-            position: relative;
-            width: 100%;
-            height: 50vh;
-            margin-top: 5vh;
-            display: flex;
-            justify-content: center;
-        }
+    .tilt-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.12s ease-out;
+      transform-style: preserve-3d;
+    }
 
-        .char {
-            position: absolute;
-            font-weight: 900;
-            text-transform: uppercase;
-            line-height: 1;
-            animation: liquidGold 3s infinite alternate;
-            transition: all 0.5s ease-out;
-            will-change: transform, color;
-        }
+    .year-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      font-family: 'Arial Black', 'Impact', system-ui, sans-serif;
+      font-weight: 900;
+      font-size: clamp(5.8rem, 17vw, 13.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      animation: breathe 6s ease-in-out infinite;
+    }
 
-        @keyframes liquidGold {
-            0% { color: var(--gold); text-shadow: 0 0 10px var(--gold); }
-            100% { color: var(--gold-light); text-shadow: 0 0 20px var(--gold), 0 0 30px var(--orange); }
-        }
+    @keyframes breathe {
+      0%, 100% { transform: translateY(-4%) scale(1); }
+      50% { transform: translateY(-5.5%) scale(1.018); }
+    }
 
-        .hearts {
-            display: flex;
-            gap: 5vw;
-            margin-bottom: 10vh;
-            pointer-events: auto;
-        }
+    .num-navy {
+      color: #0c142e;
+      -webkit-text-stroke: 1.2px rgba(245, 200, 90, 0.24);
+      animation: navyToGold 7s ease-in-out infinite;
+    }
 
-        .heart {
-            font-size: 20vmin;
-            animation: superBeat 1.3s infinite cubic-bezier(0.2, 0.6, 0.35, 1);
-            cursor: pointer;
-            user-select: none;
-        }
+    @keyframes navyToGold {
+      0%, 100% {
+        color: #080d1f;
+        text-shadow:
+          0 0 24px rgba(255, 215, 110, 0.18),
+          0 2px 0 rgba(255, 223, 130, 0.15);
+      }
+      50% {
+        color: #d4a23a;
+        text-shadow:
+          0 0 36px rgba(245, 196, 81, 0.55),
+          0 4px 18px rgba(212, 155, 42, 0.4);
+      }
+    }
 
-        .h2 { animation-delay: 0.15s; }
+    .num-gold {
+      background: linear-gradient(
+        115deg,
+        #9e6f1e 0%,
+        #f7e28b 18%,
+        #d4a23a 36%,
+        #fff7d6 50%,
+        #c8922c 64%,
+        #f9e494 82%,
+        #9e6f1e 100%
+      );
+      background-size: 250% 250%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 4.5s ease-in-out infinite;
+      filter: drop-shadow(0 10px 30px rgba(245, 196, 81, 0.55));
+    }
 
-        @keyframes superBeat {
-            0% { transform: scale(1); color: var(--blue); filter: drop-shadow(0 0 5px var(--blue)); }
-            15% { transform: scale(1.3); color: var(--gold); filter: drop-shadow(0 0 25px var(--gold)); }
-            30% { transform: scale(1.15); color: var(--gold); }
-            45% { transform: scale(1.5); color: var(--white); filter: drop-shadow(0 0 50px var(--gold)); }
-            100% { transform: scale(1); color: var(--blue); filter: drop-shadow(0 0 5px var(--blue)); }
-        }
-    </style>
+    @keyframes goldShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .wishes {
+      margin-top: clamp(24px, 4vh, 44px);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: clamp(0.9rem, 2.1vw, 1.4rem);
+      font-weight: 400;
+      letter-spacing: 0.58em;
+      text-indent: 0.58em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #c99b3b, #fff5cc, #f5c451, #c99b3b);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 6s linear infinite, fadeInUp 1.6s ease forwards;
+      text-shadow: 0 0 22px rgba(255, 215, 110, 0.3);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: rgba(247, 226, 139, 0.5);
+      pointer-events: none;
+      z-index: 2;
+    }
+  </style>
 </head>
 <body>
+  <canvas id="fx"></canvas>
 
-    <canvas id="canvas"></canvas>
-    
-    <div class="container">
-        <div class="arc-wrapper" id="text-arc"></div>
-        
-        <div class="hearts">
-            <div class="heart" id="heart1">❤</div>
-            <div class="heart h2" id="heart2">❤</div>
-        </div>
+  <div class="centerpiece">
+    <div class="tilt-box" id="tiltBox">
+      <div class="year-wrap">
+        <span class="num-navy">20</span><span class="num-gold">27</span>
+      </div>
+      <div class="wishes">Bonne Année</div>
     </div>
+  </div>
 
-    <script>
-    {
-        // --- CONFIGURATION ---
-        const TEXT_CONTENT = "BONNE ANNEE 2026";
-        
-        // --- INIT ---
-        const canvas = document.getElementById('canvas');
-        const ctx = canvas.getContext('2d');
-        const arcWrapper = document.getElementById('text-arc');
-        
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        
-        let particles = [];
+  <div class="hint">Bougez la souris pour la poussière d'étoiles • Cliquez pour lancer une gerbe d'or</div>
 
-        // Génération du DOM pour le texte (remplace la boucle C++)
-        TEXT_CONTENT.split('').forEach(char => {
-            const span = document.createElement('span');
-            span.className = 'char';
-            span.textContent = char;
-            arcWrapper.appendChild(span);
+  <script>
+    const canvas = document.getElementById('fx');
+    const ctx = canvas.getContext('2d');
+    const tiltBox = document.getElementById('tiltBox');
+
+    let W = 0, H = 0, cx = 0, cy = 0;
+    let mouseX = 0, mouseY = 0;
+
+    const goldPalette = ['#fff9db', '#fce38a', '#f5c451', '#d49b2a', '#ffdf78', '#ffeaa7'];
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      cx = W / 2;
+      cy = H / 2 - H * 0.03;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // 1. Bokeh dore en arriere-plan
+    const bokehs = [];
+    for (let i = 0; i < 28; i++) {
+      bokehs.push({
+        x: Math.random(),
+        y: Math.random(),
+        r: 18 + Math.random() * 55,
+        alpha: 0.02 + Math.random() * 0.045,
+        vx: (Math.random() - 0.5) * 0.00015,
+        vy: -0.00008 - Math.random() * 0.00015,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    // 2. Trois grands soleils / gerbes dorees rayonnantes derriere 2027
+    const bursts = [
+      { ox: -0.11, oy: -0.14, scale: 1.05, speed: 0.07, rays: [] },
+      { ox: 0.09,  oy: -0.09, scale: 0.88, speed: -0.055, rays: [] },
+      { ox: 0.02,  oy: 0.08,  scale: 0.95, speed: 0.045, rays: [] }
+    ];
+
+    for (const b of bursts) {
+      const count = 72;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.035;
+        b.rays.push({
+          angle,
+          len: 0.45 + Math.random() * 0.58,
+          width: 0.7 + Math.random() * 2.1,
+          phase: Math.random() * Math.PI * 2,
+          color: goldPalette[Math.floor(Math.random() * goldPalette.length)]
         });
+      }
+    }
 
-        // --- MOTEUR DE MISE EN PAGE (Portage direct de la logique C++) ---
-        const layoutText = () => {
-            const chars = document.querySelectorAll('.char');
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            const isMobile = w < 800;
-            const count = chars.length;
+    // 3. Poussiere d'or & paillettes en orbite 3D
+    const glitters = [];
+    for (let i = 0; i < 380; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = Math.pow(Math.random(), 0.68) * 0.44;
+      glitters.push({
+        angle,
+        dist,
+        size: 0.7 + Math.random() * 2.5,
+        speed: (Math.random() - 0.5) * 0.0028,
+        twinklePhase: Math.random() * Math.PI * 2,
+        twinkleSpeed: 0.03 + Math.random() * 0.07,
+        color: goldPalette[Math.floor(Math.random() * goldPalette.length)]
+      });
+    }
 
-            let radius, fontSize, angleStep, startAngle, yOffset;
+    // 4. Fusees & gerbes dorees (chrysanthemes + saules pleureurs)
+    const rockets = [];
+    const sparks = [];
 
-            if (isMobile) {
-                // REGLAGES SMARTPHONE
-                radius = w * 0.45;
-                fontSize = `${w * 0.08}px`;
-                angleStep = 12;
-                yOffset = h * 0.45;
-            } else {
-                // REGLAGES PC
-                radius = h * 0.8;
-                fontSize = `${h * 0.12}px`;
-                angleStep = 5;
-                yOffset = h * 0.65;
-            }
+    function launchRocket(tx = Math.random() * W * 0.76 + W * 0.12, ty = Math.random() * H * 0.45 + H * 0.12) {
+      const sx = tx + (Math.random() - 0.5) * 120;
+      const sy = H + 10;
+      const steps = 36 + Math.random() * 14;
+      rockets.push({
+        x: sx, y: sy,
+        vx: (tx - sx) / steps,
+        vy: (ty - sy) / steps,
+        ty,
+        trail: []
+      });
+    }
 
-            startAngle = -(angleStep * (count - 1)) / 2;
+    let audioCtx = null;
+    function unlockAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
 
-            chars.forEach((char, i) => {
-                const angle = startAngle + (i * angleStep);
-                char.style.fontSize = fontSize;
-                char.style.height = `${radius}px`;
-                char.style.transformOrigin = 'bottom center';
-                char.style.transform = `translateY(${yOffset - radius}px) rotate(${angle}deg)`;
-            });
-        };
+    function playFireworkSound(isWillow) {
+      if (!audioCtx || audioCtx.state !== 'running') return;
+      const now = audioCtx.currentTime;
 
-        // --- MOTEUR DE PARTICULES ---
-        class Particle {
-            constructor(x, y, color) {
-                this.x = x;
-                this.y = y;
-                this.color = color;
-                this.velocity = {
-                    x: (Math.random() - 0.5) * 12,
-                    y: (Math.random() - 0.5) * 12
-                };
-                this.alpha = 1;
-                this.friction = 0.95;
-                this.gravity = 0.15;
-            }
+      // 1. Sourde explosion grave
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(110, now);
+      osc.frequency.exponentialRampToValueAtTime(28, now + 0.35);
+      oscGain.gain.setValueAtTime(0.18, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.connect(oscGain).connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.4);
 
-            draw() {
-                ctx.save();
-                ctx.globalAlpha = this.alpha;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, 3, 0, Math.PI * 2, false);
-                ctx.fillStyle = this.color;
-                ctx.fill();
-                ctx.restore();
-            }
+      // 2. Crepitement dore (bruit filtre)
+      const dur = isWillow ? 0.9 : 0.55;
+      const bufSize = Math.floor(audioCtx.sampleRate * dur);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 1.8);
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
 
-            update() {
-                this.velocity.x *= this.friction;
-                this.velocity.y *= this.friction;
-                this.velocity.y += this.gravity;
-                this.x += this.velocity.x;
-                this.y += this.velocity.y;
-                this.alpha -= 0.015;
-            }
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(isWillow ? 1400 : 2200, now);
+      filter.Q.setValueAtTime(0.8, now);
+
+      const nGain = audioCtx.createGain();
+      nGain.gain.setValueAtTime(0.14, now);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      noise.connect(filter).connect(nGain).connect(audioCtx.destination);
+      noise.start(now);
+    }
+
+    function spawnGoldBurst(x, y, willow = Math.random() > 0.45) {
+      playFireworkSound(willow);
+      const count = willow ? 110 : 85;
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
+        const sp = (willow ? 1.2 : 2.0) + Math.random() * (willow ? 4.8 : 5.5);
+        sparks.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          alpha: 1,
+          decay: willow ? (0.008 + Math.random() * 0.008) : (0.013 + Math.random() * 0.012),
+          gravity: willow ? 0.055 : 0.035,
+          drag: willow ? 0.986 : 0.978,
+          size: 1.2 + Math.random() * 2.2,
+          color: goldPalette[Math.floor(Math.random() * goldPalette.length)],
+          trail: []
+        });
+      }
+    }
+
+    // Trainee de poussiere d'etoiles a la souris
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX - cx) / W;
+      mouseY = (e.clientY - cy) / H;
+      tiltBox.style.transform = `rotateY(${mouseX * 12}deg) rotateX(${-mouseY * 12}deg)`;
+
+      if (Math.random() < 0.65) {
+        sparks.push({
+          x: e.clientX + (Math.random() - 0.5) * 8,
+          y: e.clientY + (Math.random() - 0.5) * 8,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: 0.3 + Math.random() * 0.9,
+          alpha: 0.85,
+          decay: 0.025,
+          gravity: 0.01,
+          drag: 0.98,
+          size: 1.1 + Math.random() * 1.5,
+          color: goldPalette[Math.floor(Math.random() * goldPalette.length)],
+          trail: []
+        });
+      }
+    });
+
+    canvas.addEventListener('click', (e) => {
+      unlockAudio();
+      spawnGoldBurst(e.clientX, e.clientY, Math.random() > 0.4);
+    });
+
+    let t = 0;
+    function render() {
+      t += 0.016;
+      ctx.clearRect(0, 0, W, H);
+
+      const baseR = Math.min(W, H) * 0.28;
+      const px = mouseX * 22;
+      const py = mouseY * 22;
+
+      // Bokeh doux en arriere-plan
+      for (const b of bokehs) {
+        b.x = (b.x + b.vx + 1) % 1;
+        b.y = (b.y + b.vy + 1) % 1;
+        const bx = b.x * W + px * 0.3;
+        const by = b.y * H + py * 0.3;
+        const a = b.alpha * (0.7 + 0.3 * Math.sin(t + b.phase));
+        const g = ctx.createRadialGradient(bx, by, 0, bx, by, b.r);
+        g.addColorStop(0, `rgba(255, 224, 130, ${a})`);
+        g.addColorStop(1, 'rgba(255, 224, 130, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Halo central dore
+      const halo = ctx.createRadialGradient(cx + px * 0.5, cy + py * 0.5, 10, cx, cy, baseR * 1.7);
+      halo.addColorStop(0, 'rgba(245, 196, 81, 0.18)');
+      halo.addColorStop(0.5, 'rgba(212, 155, 42, 0.06)');
+      halo.addColorStop(1, 'rgba(12, 19, 40, 0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, W, H);
+
+      // Mode additif pour l'eclat des rayons et etincelles
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      // 3 gerbes d'or rayonnantes
+      for (const b of bursts) {
+        const bx = cx + b.ox * Math.min(W, H) + px;
+        const by = cy + b.oy * Math.min(W, H) + py;
+        const rot = t * b.speed;
+
+        for (const r of b.rays) {
+          const pulse = 0.84 + 0.16 * Math.sin(t * 2.4 + r.phase);
+          const length = baseR * b.scale * r.len * pulse;
+          const a = r.angle + rot;
+          const x2 = bx + Math.cos(a) * length;
+          const y2 = by + Math.sin(a) * length;
+
+          const grad = ctx.createLinearGradient(bx, by, x2, y2);
+          grad.addColorStop(0, 'rgba(255, 249, 219, 0.88)');
+          grad.addColorStop(0.55, r.color);
+          grad.addColorStop(1, 'rgba(212, 155, 42, 0)');
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = r.width;
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+      }
+
+      // Paillettes d'or scintillantes
+      const minDim = Math.min(W, H);
+      for (const g of glitters) {
+        g.angle += g.speed;
+        g.twinklePhase += g.twinkleSpeed;
+        const alpha = 0.18 + 0.82 * (0.5 + 0.5 * Math.sin(g.twinklePhase));
+        const gx = cx + Math.cos(g.angle) * (g.dist * minDim) + px * 1.4;
+        const gy = cy + Math.sin(g.angle) * (g.dist * minDim) + py * 1.4;
+
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = g.color;
+        ctx.beginPath();
+        ctx.arc(gx, gy, g.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Lancement automatique de fusees dorees
+      if (Math.random() < 0.022) {
+        launchRocket();
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 7) r.trail.shift();
+        r.x += r.vx;
+        r.y += r.vy;
+
+        for (let j = 0; j < r.trail.length; j++) {
+          const p = r.trail[j];
+          ctx.globalAlpha = (j + 1) / r.trail.length * 0.65;
+          ctx.fillStyle = '#ffeaa7';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (r.y <= r.ty) {
+          spawnGoldBurst(r.x, r.y);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Etincelles avec trainees lumineuses
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.trail.push({ x: s.x, y: s.y });
+        if (s.trail.length > 4) s.trail.shift();
+
+        s.vx *= s.drag;
+        s.vy = s.vy * s.drag + s.gravity;
+        s.x += s.vx;
+        s.y += s.vy;
+        s.alpha -= s.decay;
+
+        if (s.alpha <= 0) {
+          sparks.splice(i, 1);
+          continue;
         }
 
-        const animate = () => {
-            requestAnimationFrame(animate);
-            ctx.fillStyle = 'rgba(0, 5, 20, 0.25)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.globalAlpha = s.alpha;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.size * 0.7;
+        if (s.trail.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(s.trail[0].x, s.trail[0].y);
+          ctx.lineTo(s.x, s.y);
+          ctx.stroke();
+        }
 
-            particles.forEach((p, i) => {
-                if (p.alpha > 0) {
-                    p.update();
-                    p.draw();
-                } else {
-                    particles.splice(i, 1);
-                }
-            });
-        };
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
-        const explode = (x, y) => {
-            const colors = ['#FFD700', '#FFFFFF', '#FF4500', '#00BFFF'];
-            for (let i = 0; i < 80; i++) {
-                particles.push(new Particle(x, y, colors[Math.floor(Math.random() * colors.length)]));
-            }
-        };
-
-        // --- EVENTS LISTENERS ---
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            layoutText();
-        });
-
-        // Clic sur tout l'écran
-        window.addEventListener('mousedown', (e) => explode(e.clientX, e.clientY));
-        
-        // Touch sur tout l'écran
-        window.addEventListener('touchstart', (e) => {
-            e.preventDefault();
-            explode(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: false });
-
-        // Clic spécifique sur les cœurs (Redondance visuelle conservée du code original)
-        document.querySelectorAll('.heart').forEach(h => {
-            h.addEventListener('click', () => explode(window.innerWidth/2, window.innerHeight/2));
-        });
-
-        // Premier appel
-        layoutText();
-        animate();
+      ctx.restore();
+      requestAnimationFrame(render);
     }
-    </script>
+
+    // Salve d'ouverture
+    setTimeout(() => launchRocket(W * 0.25, H * 0.28), 250);
+    setTimeout(() => launchRocket(W * 0.75, H * 0.24), 600);
+    render();
+  </script>
 </body>
 </html>
